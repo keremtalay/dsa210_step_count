@@ -86,16 +86,27 @@ The steps I lost are the **lunchtime (12–14h) and evening (18–23h)** walking
 ### H4 – Breaks
 Break days are −8% vs. class days (p = 0.08), so the effect is weak. In late June 2025, my steps fell below 1,000 a day for several weeks. That one period creates the dramatic "post-finals" drop.
 
-## 5. Limitations
+## 5. Machine learning: can my steps be predicted?
+![ML results](figures/06_ml_prediction.png)
+
+- **Task:** predict a day's step count from the academic calendar (period, weekday, month), weather (rain, temperature, wind, daylight), housing, and my recent steps (yesterday, same day last week, last 7 and 28 days).
+- **Time-based split:** train on Sept 2023 – Dec 2025 (853 days), test on unseen Jan – Nov 2026 (333 days). The model is never trained on the future.
+
+| Model | MAE (steps) | R² |
+|---|---|---|
+| Baseline: same day last week | 3,547 | −1.01 |
+| Baseline: average of last 7 days | 2,689 | −0.11 |
+| **Linear regression (ridge)** | **2,447** | **0.07** |
+| Random forest | 2,500 | 0.04 |
+| Gradient boosting | 2,551 | 0.00 |
+
+The best model beats the strongest baseline by about **9%**. Permutation importance shows *yesterday's steps* matters most, followed by the 7-day average, daylight and temperature. Exam-period features add very little, which matches the hypothesis tests. More complex models do not help: there isn't enough signal in the data to use.
+
+## 6. Limitations
 - **Phone only, no watch:** steps are counted only when the phone is on me, so a day at the desk with the phone on the table looks like a lazy day.
 - **Exam dates partly self-reported:** midterm timing comes from my own exam pattern, not per-course records.
 - **Small samples** for MT1/MT2 weekends (24 and 12 days), so those effects can't be detected even if they exist.
 - **Low R² (~3%):** day-to-day steps are mostly driven by things not in the data (plans, friends, errands).
-
-## 6. Next steps
-- [ ] Machine learning: predict tomorrow's steps (calendar + weather + recent steps) vs. a "same as last week" baseline
-- [ ] Explain the June 2025 low period
-- [ ] Slide deck (PDF)
 
 ## 7. Reproduce
 
@@ -108,6 +119,7 @@ python src/fetch_weather.py     # -> data/external/weather.csv
 python src/build_table.py       # -> data/processed/analysis_table.csv
 python src/hypothesis_tests.py  # -> results/*.csv
 python src/make_figures.py      # -> figures/*.png
+python src/ml_model.py          # -> results/ml_*.csv, figures/06_ml_prediction.png
 ```
 
 ```
@@ -117,6 +129,10 @@ python src/make_figures.py      # -> figures/*.png
 │   ├── external/     # weather + academic calendar
 │   └── processed/    # daily tables used in the analysis
 ├── src/              # pipeline scripts, run in the order above
-├── results/          # test & regression tables
-└── figures/
+├── results/          # test, regression & ML tables
+├── figures/
+└── presentation/     # slides.pdf (+ slides.html source)
 ```
+
+## AI use
+AI assistance (Claude) was used for writing code, running the analysis and drafting the README and slides, as allowed in the course. The research question, data collection, exam calendar and interpretation of my own life events are mine.

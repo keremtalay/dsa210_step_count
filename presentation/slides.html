@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exams, Rain and My Feet - DSA210</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #191919; background: #fff; }
+  .slide { width: 1280px; height: 720px; padding: 64px 80px; position: relative; overflow: hidden;
+           page-break-after: always; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #257de0; font-weight: 700; margin-bottom: 14px; }
+  h1 { font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; margin-bottom: 28px; }
+  p, li { font-size: 22px; line-height: 1.45; color: #333; }
+  .sub { font-size: 26px; color: #666; margin-top: 22px; max-width: 900px; }
+  .muted { color: #666; }
+  .foot { position: absolute; bottom: 28px; left: 80px; right: 80px; display: flex; justify-content: space-between;
+          font-size: 13px; color: #9c9c9c; }
+  .row { display: flex; gap: 48px; align-items: center; flex: 1; min-height: 0; }
+  .row > .text { flex: 0 0 360px; }
+  .row img { flex: 1; min-width: 0; max-height: 480px; object-fit: contain; }
+  .full img { width: 100%; max-height: 470px; object-fit: contain; }
+  .big { font-size: 88px; font-weight: 800; color: #257de0; line-height: 1; letter-spacing: -.03em; }
+  .big.orange { color: #f47230; }
+  .biglabel { font-size: 20px; color: #666; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  td, th { padding: 14px 16px; border-bottom: 1px solid #e5e5e5; text-align: left; vertical-align: top; }
+  th { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #666; }
+  .tag { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; }
+  .no { background: #fde4e4; color: #b42a2b; } .yes { background: #d9f2dd; color: #006c10; } .weak { background: #fff1d1; color: #8a5a00; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 14px; padding: 26px; }
+  .card h3 { font-size: 22px; margin-bottom: 10px; }
+  .card p { font-size: 19px; }
+  ul { padding-left: 26px; } li { margin-bottom: 10px; }
+  .title { justify-content: center; background: linear-gradient(135deg, #f3f8fe 0%, #fff 60%); }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <div class="kicker">DSA210 · Course project</div>
+  <h1>Exams, Rain<br>and My Feet</h1>
+  <p class="sub">What really controls how much I walk at university? 3 years of my own iPhone step data, my exam calendar, the weather, and one move out of the dorm.</p>
+  <p class="sub" style="font-size:20px">Kerem Talay · Sabancı University</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The data</div>
+  <h2>1,186 days of my life, joined from 4 sources</h2>
+  <div class="cards">
+    <div class="card"><h3>👟 Apple Health</h3><p>Steps, distance, flights climbed and walking speed from my iPhone. Nine years recorded; Fall 2023 → Nov 2026 analysed.</p></div>
+    <div class="card"><h3>📅 Exam calendar</h3><p>Official Sabancı dates for classes, finals and breaks, plus my own midterm pattern (exam weekends in Nov, Dec and March).</p></div>
+    <div class="card"><h3>🌧️ Weather</h3><p>Daily rain, temperature, wind and daylight for Tuzla from the Open-Meteo historical API.</p></div>
+  </div>
+  <div class="cards" style="grid-template-columns: 1fr 2fr; margin-top: 28px">
+    <div class="card"><h3>🏠 Housing</h3><p>Dorm until Spring 2025 → house + driving from Fall 2025.</p></div>
+    <div class="card"><h3>🔒 Privacy</h3><p>The raw export with timestamps never leaves my machine. The repo only has daily totals.</p></div>
+  </div>
+  <div class="foot"><span>Exams, Rain and My Feet</span><span>2</span></div>
+</section>
+
+<section class="slide full">
+  <div class="kicker">Overview</div>
+  <h2>Three years of steps: spiky, and with no obvious exam pattern</h2>
+  <img src="../figures/01_timeline.png" alt="Timeline of daily steps">
+  <div class="foot"><span>Orange = finals, gray = breaks</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hypotheses</div>
+  <h2>What I expected vs. what the data says</h2>
+  <table>
+    <tr><th style="width:42%">Hypothesis</th><th style="width:14%">Verdict</th><th>Evidence</th></tr>
+    <tr><td><b>H1</b> Exams make me walk less</td><td><span class="tag no">Rejected</span></td><td>No drop before or during finals. Spring midterm month <b>+19%</b> (p = 0.002)</td></tr>
+    <tr><td><b>H2</b> Rain makes me walk less</td><td><span class="tag no">Rejected</span></td><td>Rainy days +1% (p = 0.76)</td></tr>
+    <tr><td><b>H3</b> Moving out + driving cut my steps</td><td><span class="tag yes">Supported</span></td><td><b>−8%</b> on term days (p = 0.02)</td></tr>
+    <tr><td><b>H4</b> Breaks make me walk less</td><td><span class="tag weak">Weak</span></td><td>−8% (p = 0.08); the big drop is one summer</td></tr>
+  </table>
+  <p class="muted" style="margin-top:22px; font-size:18px">Methods: Mann-Whitney U tests (steps are skewed) and OLS on log(steps), controlling for weekday, rain and temperature; robust (HC3) errors.</p>
+  <div class="foot"><span>Exams, Rain and My Feet</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">H1 · Exams</div>
+  <h2>Exam season doesn't slow me down. March speeds me up</h2>
+  <div class="row">
+    <div class="text">
+      <div class="big">+19%</div>
+      <div class="biglabel">steps in spring midterm month (p = 0.002)</div>
+      <p style="margin-top:28px">My spring midterms are on weekends. March weekends are <b>+35%</b> vs. normal weekends: exams get me <i>out of the house</i>.</p>
+    </div>
+    <img src="../figures/04_period_effects.png" alt="Period effects">
+  </div>
+  <div class="foot"><span>Blue = p &lt; 0.05</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">H1 · Finals, semester by semester</div>
+  <h2>Freshman me sat still for finals. Later me walks more</h2>
+  <div class="row">
+    <div class="text">
+      <div class="big">−23%</div>
+      <div class="biglabel">first semester, Fall 2023 (p = 0.03)</div>
+      <div class="big orange" style="margin-top:26px">+43%</div>
+      <div class="biglabel">Fall 2025 (p = 0.003)</div>
+      <p style="margin-top:22px; font-size:18px" class="muted">Six separate tests: a pattern, not proof.</p>
+    </div>
+    <img src="../figures/03_finals_by_semester.png" alt="Finals by semester">
+  </div>
+  <div class="foot"><span>Last 2 class weeks + finals vs. that semester's mid-semester</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">H3 · Dorm vs. house</div>
+  <h2>Moving out cost me 8% of my steps, at lunch and in the evening</h2>
+  <div class="row">
+    <div class="text">
+      <div class="big">−8%</div>
+      <div class="biglabel">term-day steps after moving out (p = 0.02)</div>
+      <p style="margin-top:28px">With a car there's one spike at 10:00 (parking lot → class). The lunchtime and evening walking around campus is gone.</p>
+    </div>
+    <img src="../figures/05_hourly_dorm_vs_house.png" alt="Hourly profile dorm vs house">
+  </div>
+  <div class="foot"><span>Exams, Rain and My Feet</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">H4 · Breaks + a robustness check</div>
+  <h2>One strange summer almost fooled me</h2>
+  <div class="row">
+    <div class="text">
+      <p>At first, steps looked <b>−35%</b> lower 2–3 weeks after finals.</p>
+      <p style="margin-top:18px">Then I found late June 2025: under 1,000 steps a day for weeks. Without that semester the effect is <b>−7%</b>, p = 0.35.</p>
+      <p style="margin-top:18px" class="muted">Lesson: always check what drives a result.</p>
+    </div>
+    <img src="../figures/02_finals_windows.png" alt="Finals windows robustness">
+  </div>
+  <div class="foot"><span>Exams, Rain and My Feet</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Machine learning</div>
+  <h2>Can a model predict tomorrow's steps? Barely</h2>
+  <div class="full" style="flex:1; display:flex; align-items:center"><img src="../figures/06_ml_prediction.png" alt="ML results"></div>
+  <p style="font-size:20px">Trained on 2023–2025, tested on unseen 2026. The best model (ridge regression) is <b>9% better</b> than "average of last 7 days" (MAE 2,447 vs 2,689), with R² = 0.07. Yesterday's steps matter most. <b>My days are mostly unpredictable.</b></p>
+  <div class="foot"><span>Exams, Rain and My Feet</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Conclusion</div>
+  <h2>My steps follow <span style="color:#257de0">where I am</span>, not how stressed I am</h2>
+  <ul>
+    <li>Exams don't make me sit still. Spring exam weekends actually <b>get me onto campus</b>.</li>
+    <li>Rain changes nothing.</li>
+    <li>Living in the dorm and being a curious freshman kept me moving; driving took 8% away.</li>
+    <li>Most day-to-day variation is still unexplained: plans, friends and errands aren't in the data.</li>
+  </ul>
+  <p class="muted" style="margin-top:22px; font-size:18px"><b>Limitations:</b> phone-only (steps count only when it's in my pocket) · midterm dates partly self-reported · few exam weekends (24 MT1, 12 MT2 days).</p>
+  <div class="foot"><span>github.com/keremtalay/dsa210_step_count</span><span>10</span></div>
+</section>
+
+</body>
+</html>
