@@ -104,7 +104,7 @@ def finals_windows(d):
 
     order = ["4-3 wks before", "2 wks before", "finals", "1 wk after", "2-3 wks after"]
     for name, data in (("all", e), ("without_Spr25", e[e["semester"] != "Spr25"])):
-        # robustness: late June 2025 has an unusual multi-week low (~600 steps/day)
+        # robustness: June 2025 ACL injury -> multi-week low (~600 steps/day)
         m = smf.ols("log_steps ~ C(window, Treatment('baseline')) + C(semester) + C(dow) + rainy + temp_mean",
                     data=data).fit(cov_type="HC3")
         t = pd.DataFrame([{"window": w, "pct": pct(m.params[f"C(window, Treatment('baseline'))[T.{w}]"]),

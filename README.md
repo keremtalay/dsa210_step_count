@@ -14,7 +14,7 @@ A DSA210 project on 3+ years of my own iPhone step data (Fall 2023 – Nov 2026)
 | **H1 – Exams make me walk less** | ❌ **Mostly rejected.** No drop before or during finals overall. Only my *first* semester (Fall 2023) shows a significant drop (−23%, p = 0.03). Spring midterm season (March) actually *raises* my steps by **+19%** (p = 0.002). |
 | **H2 – Rain makes me walk less** | ❌ **Rejected.** Rainy days: +1% (p = 0.76). |
 | **H3 – Moving out of the dorm and driving to campus cut my steps** | ✅ **Supported.** −8% on term-time days (p = 0.02), concentrated in lunchtime and evening hours. |
-| **H4 – Breaks make me walk less** | ⚠️ **Weak.** −8% (p = 0.08). The large drop 2–3 weeks after finals (−35%) comes from a single unusual summer (2025); without it, −7% (p = 0.35). |
+| **H4 – Breaks make me walk less** | ⚠️ **Weak.** −8% (p = 0.08). The large drop 2–3 weeks after finals (−35%) comes from a single summer: my **ACL injury in June 2025**. Without it, −7% (p = 0.35). |
 
 **Bottom line:** my step count follows **how much time I spend on campus**, not how stressful the period is or what the weather is like.
 
@@ -51,7 +51,7 @@ All data are either **my own** or **public**.
 - **Comparisons:** Mann-Whitney U tests, because daily steps are right-skewed. Every period is compared with *the same day type* (weekday vs. weekday, weekend vs. weekend) in regular class weeks, because I walk much less on normal weekends.
 - **Main model:** OLS regression on `log(steps)` (coefficients read as % change), with controls for day of week, rain, temperature and, where relevant, semester. Robust (HC3) standard errors.
 - **Finals windows:** each day is labeled by its distance from the start of finals (4–3 weeks before, 2 weeks before, during, 1 week after, 2–3 weeks after) and compared with mid-semester days of the same semester.
-- **Robustness:** re-running without the unusual Spring 2025 semester. The number of tests is reported, and single p ≈ 0.04 results are treated as borderline.
+- **Robustness:** re-running without Spring 2025, whose post-finals weeks overlap with my ACL injury (see *Life events*). The number of tests is reported, and single p ≈ 0.04 results are treated as borderline.
 
 ## 4. Results
 
@@ -84,7 +84,7 @@ Rainy days (≥ 1 mm): **+1%, p = 0.76**. Rain does not change my steps, and it 
 The steps I lost are the **lunchtime (12–14h) and evening (18–23h)** walking I used to do around campus. With a car, there is a single spike at 10:00 (walking from the parking lot), and the rest of the day is flatter.
 
 ### H4 – Breaks
-Break days are −8% vs. class days (p = 0.08), so the effect is weak. In late June 2025, my steps fell below 1,000 a day for several weeks. That one period creates the dramatic "post-finals" drop.
+Break days are −8% vs. class days (p = 0.08), so the effect is weak. In June 2025 I **tore my ACL**. My steps fell below 1,000 a day for several weeks and only slowly recovered over the summer (visible in the timeline). That injury, not the break itself, creates the dramatic "post-finals" drop. It is a good example of a life event the calendar can't see.
 
 ## 5. Machine learning: can my steps be predicted?
 ![ML results](figures/06_ml_prediction.png)
@@ -102,13 +102,33 @@ Break days are −8% vs. class days (p = 0.08), so the effect is weak. In late J
 
 The best model beats the strongest baseline by about **9%**. Permutation importance shows *yesterday's steps* matters most, followed by the 7-day average, daylight and temperature. Exam-period features add very little, which matches the hypothesis tests. More complex models do not help: there isn't enough signal in the data to use.
 
-## 6. Limitations
+## 6. Life events that affect the data
+Step counts reflect my life, not just my calendar. These are the personal changes I know of that affect the data, and how the analysis handles them:
+
+| When | Event | Effect on steps | How it's handled |
+|---|---|---|---|
+| Fall 2023 | Started at Sabancı, living in the campus dorm | High mid-semester activity as a new student | Part of the per-semester comparison |
+| June 2025 | **ACL injury** | Below 1,000 steps/day for several weeks, slow recovery through July–August 2025 | Robustness check excluding Spring 2025 (H4, finals windows) |
+| Sept 2025 | Moved out of the dorm into a house; drive to campus | −8% on term days | Tested as H3 (`housing` variable) |
+
+*This list is ongoing. Other personal-life changes that affect the data (e.g. travel, illness, schedule changes) will be added here as I identify them, and the analysis will be updated to account for them.*
+
+## 7. Limitations
 - **Phone only, no watch:** steps are counted only when the phone is on me, so a day at the desk with the phone on the table looks like a lazy day.
 - **Exam dates partly self-reported:** midterm timing comes from my own exam pattern, not per-course records.
+- **Life events not yet recorded:** periods like the ACL injury distort the data until they are identified (see section 6).
 - **Small samples** for MT1/MT2 weekends (24 and 12 days), so those effects can't be detected even if they exist.
 - **Low R² (~3%):** day-to-day steps are mostly driven by things not in the data (plans, friends, errands).
 
-## 7. Reproduce
+## 8. Planned additions
+- [ ] More personal-life events affecting the data (section 6), and handling for the ACL recovery period in all analyses
+- [ ] Real midterm dates instead of the weekend rule
+- [ ] Walking speed and flights climbed as extra outcomes
+- [ ] Multiple-testing correction and confidence intervals
+- [ ] Classifier for "active vs. lazy day"; exam-countdown features
+- [ ] Fresh data export after Fall 2026 finals (a 7th semester)
+
+## 9. Reproduce
 
 ```bash
 pip install -r requirements.txt

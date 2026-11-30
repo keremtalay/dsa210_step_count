@@ -85,7 +85,7 @@ def main():
     fig, ax = plt.subplots(figsize=(9, 4.2))
     x = np.arange(len(w))
     for off, df, col, lab in ((-0.2, w, BLUE, "all 6 semesters"),
-                              (0.2, w2, ORANGE, "without Spring 2025 (unusual summer)")):
+                              (0.2, w2, ORANGE, "without Spring 2025 (ACL injury)")):
         ax.bar(x + off, df.pct, width=0.38, color=col, label=lab)
         for xi, v, pv in zip(x + off, df.pct, df.p):
             ax.text(xi, v + (1 if v >= 0 else -1), f"{v:+.0f}%" + ("*" if pv < 0.05 else ""),
