@@ -1,0 +1,4 @@
+comparison,median_a,median_b,pct_diff,n_a,n_b,p
+"house vs dorm, weekdays",5793.0,6320.0,-8.33860759493671,193,312.0,0.02580623094866436
+"house vs dorm, weekends",5136.5,5505.0,-6.693914623069941,74,128.0,0.39428266870901496
+"regression, term time (period/weekday/weather controlled)",,,-8.353031058357885,707,,0.02168378550631818
